@@ -1254,7 +1254,7 @@ header .header-actions .btn:not(.coral) {
   width: 100%;
   background: #117f86;
   color: #fff;
-  padding: 21px 0;
+  padding: 12px 0;
   border-block: 1px solid rgba(255,255,255,.14);
 }
 .treatment-marquee-track {
@@ -1292,7 +1292,7 @@ header .header-actions .btn:not(.coral) {
   to { transform: translateX(-50%); }
 }
 @media (max-width: 600px) {
-  .treatment-marquee { padding: 17px 0; }
+  .treatment-marquee { padding: 10px 0; }
   .treatment-marquee-track { animation-duration: 31s; }
 }
 @media (prefers-reduced-motion: reduce) {
