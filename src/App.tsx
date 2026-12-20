@@ -286,6 +286,8 @@ function Dentist() {
               className="rounded-3xl max-h-96 mx-auto"
               src="/dr-nandlal-pandey-recognition.webp"
               alt="Dr. Nandlal Pandey receiving recognition"
+              width={600}
+              height={720}
               loading="lazy"
               onError={() => setMissing(true)}
             />
@@ -326,6 +328,7 @@ function Appointment({
   setChoice: (s: string) => void;
 }) {
   const [message, setMessage] = useState("");
+  const [day, setDay] = useState("Today");
   useEffect(() => {
     setMessage("");
   }, [choice]);
@@ -336,7 +339,7 @@ function Appointment({
       whatsapp +
       "?text=" +
       encodeURIComponent(
-        `Hello, I'd like to request an appointment at ${clinic}.\nName: ${data.get("name")}\nPhone: ${data.get("phone")}\nTreatment: ${choice}\nPreferred time: ${data.get("time")} IST`,
+        `Hello, I'd like to request an appointment at ${clinic}.\nName: ${data.get("name")}\nPhone: ${data.get("phone")}\nTreatment: ${choice}\nPreferred day: ${day === "date" ? data.get("appointmentDate") : day}\nPreferred time: ${data.get("time")} IST`,
       );
     setMessage(url);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -400,6 +403,20 @@ function Appointment({
             ))}
           </select>
         </label>
+        <label>
+          Preferred day
+          <select name="day" value={day} onChange={(e) => setDay(e.target.value)} required>
+            <option value="Today">Today</option>
+            <option value="Tomorrow">Tomorrow</option>
+            <option value="date">Choose a date</option>
+          </select>
+        </label>
+        {day === "date" && (
+          <label>
+            Select date
+            <input type="date" name="appointmentDate" required />
+          </label>
+        )}
         <label>
           Preferred time (IST)
           <input type="time" name="time" min="09:30" max="22:30" required />
