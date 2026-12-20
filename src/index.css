@@ -1211,3 +1211,38 @@ header .header-actions .btn:not(.coral) {
     transform: none !important;
   }
 }
+
+
+/* Image reveal masks: clean editorial wipe with a restrained image settle. */
+.image-reveal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: #dce9e8;
+  clip-path: inset(0 round 18px);
+}
+.image-reveal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: center;
+  will-change: transform;
+}
+.dentist-image-reveal {
+  width: min(100%, 600px);
+  margin-inline: auto;
+}
+.facility-image-reveal img {
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .image-reveal,
+  .image-reveal img {
+    clip-path: none !important;
+    transform: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+}
