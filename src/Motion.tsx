@@ -147,7 +147,7 @@ function buttons() {
 }
 
 const targets =
-  ".intro > :not(h1), h1 span, .art, .trust .wrap > div, #treatments h2, .treatment-item, .treatment-view, .split > *, #facilities h2, #facilities li, footer .wrap > *, .patient-first-intro > *, .patient-first-grid article, .preventive-inner > *, .preventive-grid article, .faq-intro > *, .faq-list details";
+  ".intro > :not(h1), h1 span, .art, .trust .wrap > div, #treatments h2, .treatment-item, .treatment-view, .split > *, #facilities h2, #facilities li, footer .wrap > *, .image-reveal, .patient-first-intro > *, .patient-first-grid article, .preventive-inner > *, .preventive-grid article, .faq-intro > *, .faq-list details";
 export function usePageMotion() {
   const reduced = useReduced();
   const played = useRef(new WeakSet<Element>());
@@ -187,7 +187,39 @@ export function usePageMotion() {
         played.current.add(el);
         el.style.opacity = "";
         const pop = el.matches(".trust .wrap > div");
+        const imageReveal = el.matches(".image-reveal");
         const delay = Math.min(index++, 6) * 65;
+        if (imageReveal) {
+          const image = el.querySelector<HTMLElement>("img");
+          const reveal = el.animate(
+            [
+              { clipPath: "inset(0 100% 0 0 round 18px)", opacity: 0.7 },
+              { clipPath: "inset(0 0 0 0 round 18px)", opacity: 1 },
+            ],
+            {
+              duration: 1050,
+              delay,
+              fill: "backwards",
+              easing: "cubic-bezier(.76,0,.24,1)",
+            },
+          );
+          running.add(reveal);
+          reveal.onfinish = () => running.delete(reveal);
+          if (image) {
+            const imageMotion = image.animate(
+              [{ transform: "scale(1.12)" }, { transform: "scale(1)" }],
+              {
+                duration: 1450,
+                delay,
+                fill: "backwards",
+                easing: "cubic-bezier(.2,.75,.25,1)",
+              },
+            );
+            running.add(imageMotion);
+            imageMotion.onfinish = () => running.delete(imageMotion);
+          }
+          continue;
+        }
         const frames: Keyframe[] = [
           {
             opacity: 0,
