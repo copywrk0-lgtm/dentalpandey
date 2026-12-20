@@ -942,3 +942,90 @@ header .header-actions .btn:not(.coral) {
     transition: none !important;
   }
 }
+
+
+.patient-first {
+  background: #fff;
+  color: #172b3d;
+  padding: 78px 0 86px;
+}
+.patient-first-inner {
+  width: min(92%, 1418px);
+  margin: 0 auto;
+}
+.patient-first-intro {
+  max-width: 900px;
+  margin-bottom: 42px;
+}
+.patient-first-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: #71808a;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.patient-first-intro h2 {
+  margin: 0 0 16px;
+  color: #171b20;
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.3vw, 64px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.patient-first-intro p {
+  max-width: 760px;
+  margin: 0;
+  color: #5c646a;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.patient-first-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #d9dddf;
+  border-bottom: 1px solid #d9dddf;
+}
+.patient-first-grid article {
+  min-height: 225px;
+  padding: 30px 24px 28px;
+}
+.patient-first-grid article + article {
+  border-left: 1px solid #d9dddf;
+}
+.patient-first-number {
+  display: block;
+  margin-bottom: 48px;
+  color: #9a7867;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+.patient-first-grid h3 {
+  margin: 0 0 12px;
+  color: #171b20;
+  font-size: clamp(18px, 1.45vw, 23px);
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.patient-first-grid p {
+  margin: 0;
+  color: #697176;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .patient-first-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .patient-first-grid article:nth-child(3) { border-left: 0; border-top: 1px solid #d9dddf; }
+  .patient-first-grid article:nth-child(4) { border-top: 1px solid #d9dddf; }
+}
+@media (max-width: 560px) {
+  .patient-first { padding: 58px 0 64px; }
+  .patient-first-intro { margin-bottom: 30px; }
+  .patient-first-grid { grid-template-columns: 1fr; }
+  .patient-first-grid article { min-height: 0; padding: 24px 16px; }
+  .patient-first-grid article + article { border-left: 0; border-top: 1px solid #d9dddf; }
+  .patient-first-number { margin-bottom: 22px; }
+}
