@@ -59,10 +59,12 @@ function Tooth({
   active,
   select,
   treatments,
+  reduced,
 }: {
   active: number;
   select: (n: number) => void;
   treatments: string[][];
+  reduced: boolean;
 }) {
   const row = active === 2 || active === 3;
   return (
@@ -395,7 +397,7 @@ export default function TreatmentIndex({ treatments, onBook }: Props) {
           })}
         </div>
         <div className="treatment-view">
-          <Tooth active={active} select={select} treatments={treatments} />
+          <Tooth active={active} select={select} treatments={treatments} reduced={reduced} />
           <div className="treatment-detail" id="treatment-detail">
             <div aria-live="polite" aria-atomic="true">
               <h3>{treatments[active][0]}</h3>
