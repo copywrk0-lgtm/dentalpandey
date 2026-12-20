@@ -695,3 +695,9 @@
     animation: none !important;
   }
 }
+
+
+/* Supplied front-view treatment SVGs: no hotspot UI in states 03 and 04. */
+.tooth-map-smile .pin {
+  display: none;
+}
