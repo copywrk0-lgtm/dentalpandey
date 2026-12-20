@@ -525,3 +525,92 @@
     animation: none !important;
   }
 }
+
+
+/* Braces and clear-aligner front-view diagram states */
+.cross-section {
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+.cross-section.cross-section-faded {
+  opacity: 0;
+}
+.smile-scene {
+  opacity: 0;
+  pointer-events: none;
+}
+.smile-upper-gum,
+.smile-lower-gum {
+  fill: none;
+  stroke: #cd828d;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+.smile-upper-gum {
+  stroke: #edb2b8;
+}
+.smile-lower-gum {
+  stroke: #cd828d;
+}
+.braces-hardware,
+.aligner-trays {
+  pointer-events: none;
+}
+.aligner-shine {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .smile-scene {
+    animation: smile-scene-in 300ms ease-out forwards;
+  }
+  .smile-tooth {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(var(--tilt));
+    animation: smile-straighten 1.2s cubic-bezier(0.2, 0.72, 0.25, 1) forwards;
+  }
+  .aligner-shine {
+    animation: aligner-sheen 900ms ease-in-out 350ms 1 both;
+  }
+}
+@keyframes smile-scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes smile-straighten {
+  from { transform: rotate(var(--tilt)); }
+  to { transform: rotate(0deg); }
+}
+@keyframes aligner-sheen {
+  0% {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+  25%, 70% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(150px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cross-section {
+    transition: none;
+  }
+  .cross-section.cross-section-faded {
+    opacity: 0;
+  }
+  .smile-scene {
+    opacity: 1;
+    animation: none;
+  }
+  .smile-tooth {
+    transform: none;
+    animation: none;
+  }
+  .aligner-shine {
+    opacity: 0;
+    animation: none;
+  }
+}
