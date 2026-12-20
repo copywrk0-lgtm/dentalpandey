@@ -152,17 +152,31 @@ export function usePageMotion() {
   const reduced = useReduced();
   const played = useRef(new WeakSet<Element>());
   useLayoutEffect(() => {
-    const lenis = reduced
-      ? null
-      : new Lenis({
-          autoRaf: true,
-          anchors: true,
-          syncTouch: false,
-          lerp: 0.13,
-        });
-    const cleanup = reduced ? null : buttons();
+    // Reduced-motion users should see the page immediately, with no entrance effects.
+    if (reduced) {
+      document.querySelectorAll<HTMLElement>(targets).forEach((el) => {
+        el.style.opacity = "";
+      });
+      return;
+    }
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      anchors: true,
+      syncTouch: false,
+      lerp: 0.13,
+    });
+    const cleanup = buttons();
     const pending = new Set(document.querySelectorAll<HTMLElement>(targets));
     const running = new Set<Animation>();
+
+    // If IntersectionObserver is unavailable, leave all content visible.
+    if (typeof IntersectionObserver === "undefined") {
+      lenis.destroy();
+      cleanup();
+      return;
+    }
+
     const io = new IntersectionObserver((entries) => {
       let index = 0;
       for (const entry of entries) {
@@ -173,52 +187,50 @@ export function usePageMotion() {
         played.current.add(el);
         el.style.opacity = "";
         const pop = el.matches(".trust .wrap > div");
-        const delay = reduced ? 0 : Math.min(index++, 6) * 65;
-        const frames: Keyframe[] = reduced
-          ? [{ opacity: 0 }, { opacity: 1 }]
-          : [
-              {
-                opacity: 0,
-                transform: `translateY(24px) scale(${pop ? 0.84 : 1})`,
-              },
-              ...(pop
-                ? [
-                    {
-                      opacity: 1,
-                      transform: "translateY(-2px) scale(1.04)",
-                      offset: 0.7,
-                    },
-                  ]
-                : []),
-              { opacity: 1, transform: "translateY(0) scale(1)" },
-            ];
+        const delay = Math.min(index++, 6) * 65;
+        const frames: Keyframe[] = [
+          {
+            opacity: 0,
+            transform: `translateY(24px) scale(${pop ? 0.84 : 1})`,
+          },
+          ...(pop
+            ? [
+                {
+                  opacity: 1,
+                  transform: "translateY(-2px) scale(1.04)",
+                  offset: 0.7,
+                },
+              ]
+            : []),
+          { opacity: 1, transform: "translateY(0) scale(1)" },
+        ];
         const a = el.animate(frames, {
-          duration: reduced ? 220 : 510,
+          duration: 510,
           delay,
           fill: "backwards",
           easing: "cubic-bezier(.2,.75,.25,1)",
         });
         running.add(a);
         a.onfinish = () => running.delete(a);
-        if (!reduced)
-          el.querySelectorAll<HTMLElement>(".reel").forEach((reel) => {
-            const count = reel.animate(
-              [
-                { transform: "translateY(0)" },
-                { transform: "translateY(-48em)" },
-              ],
-              {
-                duration: 950,
-                delay,
-                fill: "backwards",
-                easing: "steps(40,end)",
-              },
-            );
-            running.add(count);
-            count.onfinish = () => running.delete(count);
-          });
+        el.querySelectorAll<HTMLElement>(".reel").forEach((reel) => {
+          const count = reel.animate(
+            [
+              { transform: "translateY(0)" },
+              { transform: "translateY(-48em)" },
+            ],
+            {
+              duration: 950,
+              delay,
+              fill: "backwards",
+              easing: "steps(40,end)",
+            },
+          );
+          running.add(count);
+          count.onfinish = () => running.delete(count);
+        });
       }
     });
+
     for (const el of pending) {
       if (played.current.has(el)) continue;
       el.style.opacity = "0";
@@ -228,8 +240,8 @@ export function usePageMotion() {
       io.disconnect();
       pending.forEach((el) => (el.style.opacity = ""));
       running.forEach((a) => a.cancel());
-      cleanup?.();
-      lenis?.destroy();
+      cleanup();
+      lenis.destroy();
     };
   }, [reduced]);
   return reduced;
