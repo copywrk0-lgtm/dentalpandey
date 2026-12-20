@@ -423,6 +423,83 @@ export default function App() {
             </ul>
           </div>
         </section>
+        <section className="preventive-care" aria-labelledby="preventive-title">
+          <div className="wrap preventive-inner">
+            <span className="preventive-eyebrow">Preventive dental care</span>
+            <h2 id="preventive-title">Make oral health part of your routine.</h2>
+            <p className="preventive-lede">
+              Ask the clinic about a preventive-care schedule that suits your age,
+              dental history and needs.
+            </p>
+            <div className="preventive-grid">
+              <article>
+                <span>01 / Everyday</span>
+                <h3>Daily oral care</h3>
+                <ul>
+                  <li>Brush twice daily with fluoride toothpaste.</li>
+                  <li>Clean between teeth every day.</li>
+                  <li>Limit frequent sugary snacks and drinks.</li>
+                </ul>
+              </article>
+              <article>
+                <span>02 / Routine</span>
+                <h3>Regular check-ups</h3>
+                <ul>
+                  <li>Discuss a check-up interval with your dentist.</li>
+                  <li>Ask about professional cleaning if needed.</li>
+                  <li>Bring up sensitivity, bleeding or discomfort early.</li>
+                </ul>
+              </article>
+              <article>
+                <span>03 / Personal</span>
+                <h3>A care plan for you</h3>
+                <ul>
+                  <li>Review your dental and medical history.</li>
+                  <li>Understand treatment choices and costs.</li>
+                  <li>Follow the after-care guidance you receive.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section className="faq-section" aria-labelledby="faq-title">
+          <div className="wrap faq-inner">
+            <div className="faq-intro">
+              <span className="faq-eyebrow">Need to know</span>
+              <h2 id="faq-title">Frequently asked questions.</h2>
+              <p>Still unsure? Call the hospital and speak with the team.</p>
+              <a className="btn coral faq-call" href={tel}>
+                Call the clinic ↗
+              </a>
+            </div>
+            <div className="faq-list">
+              <details open>
+                <summary>How often should I visit a dentist?</summary>
+                <p>Many people benefit from a routine dental check-up about every six months. Your dentist may suggest a different interval based on your oral health and risk factors.</p>
+              </details>
+              <details>
+                <summary>Do I need an appointment before visiting?</summary>
+                <p>Appointments are recommended. Call the clinic before travelling to confirm availability and discuss the care you need.</p>
+              </details>
+              <details>
+                <summary>Can children visit for dental check-ups?</summary>
+                <p>Yes. The clinic provides pediatric dentistry. Contact the team to discuss your child’s age, concerns and appointment needs.</p>
+              </details>
+              <details>
+                <summary>What should I do if I have a toothache?</summary>
+                <p>Contact the clinic for advice and an assessment. Seek prompt dental care for severe or worsening pain, swelling, fever or injury.</p>
+              </details>
+              <details>
+                <summary>Are braces and aligners suitable for everyone?</summary>
+                <p>Not always. Suitability depends on your teeth, bite and oral health. A dentist or orthodontic assessment can help identify appropriate options.</p>
+              </details>
+              <details>
+                <summary>How do I find the clinic?</summary>
+                <p>{address}. Use the Visit section for directions, or call {phone} if you need help locating the hospital.</p>
+              </details>
+            </div>
+          </div>
+        </section>
         <section id="visit" className="mint">
           <div className="wrap split blockPad">
             <div>
