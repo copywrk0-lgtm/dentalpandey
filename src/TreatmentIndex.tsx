@@ -224,7 +224,6 @@ function Tooth({
               <path d="M260 78V28M246 42L260 27L274 42" />
             </g>
           )}
-}
         </g>
         </g>
         {row && (
@@ -240,11 +239,15 @@ function Tooth({
               } as CSSProperties;
               return (
                 <g key={i}>
-                  <g className="smile-tooth" style={toothStyle} transform={`translate(${x} 169)`}>
-                    <path d="M-15 -20Q0 -25 15 -20L14 9Q13 20 5 21L0 13L-5 21Q-13 20 -14 9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                  <g transform={`translate(${x} 169)`}>
+                    <g className="smile-tooth" style={toothStyle}>
+                      <path d="M-15 -20Q0 -25 15 -20L14 9Q13 20 5 21L0 13L-5 21Q-13 20 -14 9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                    </g>
                   </g>
-                  <g className="smile-tooth" style={toothStyle} transform={`translate(${x} 251)`}>
-                    <path d="M-15 20Q0 25 15 20L14 -9Q13 -20 5 -21L0 -13L-5 -21Q-13 -20 -14 -9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                  <g transform={`translate(${x} 251)`}>
+                    <g className="smile-tooth" style={toothStyle}>
+                      <path d="M-15 20Q0 25 15 20L14 -9Q13 -20 5 -21L0 -13L-5 -21Q-13 -20 -14 -9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                    </g>
                   </g>
                 </g>
               );
