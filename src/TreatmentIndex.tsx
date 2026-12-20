@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { CalendarDays, ChevronRight, Minus, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { useReduced } from "./Motion";
@@ -73,7 +73,7 @@ function Tooth({
       <svg
         viewBox="0 0 520 420"
         role="img"
-        aria-label={`Tooth cross-section showing enamel, pulp, roots, gum and bone. ${treatments[active][0]} selected.`}
+        aria-label={`${row ? (active === 2 ? "Front-view smile with braces" : "Front-view smile with clear aligners") : "Tooth cross-section showing enamel, pulp, roots, gum and bone"}. ${treatments[active][0]} selected.`}
       >
         <defs>
           <linearGradient id="ivory" x2=".3" y2="1">
@@ -108,6 +108,7 @@ function Tooth({
             d="M103 246 Q133 234 161 246 C178 437 226 403 232 334 Q260 163 288 334 C294 403 342 437 359 246 Q387 234 417 246L405 337Q260 456 115 337Z"
           />
         </defs>
+        <g className={`cross-section ${row ? "cross-section-faded" : ""}`}>
         <circle cx="260" cy="215" r="188" fill="#def2f0" />
         <circle
           cx="260"
@@ -223,53 +224,53 @@ function Tooth({
               <path d="M260 78V28M246 42L260 27L274 42" />
             </g>
           )}
-          {row && (
-            <g onClick={() => select(active === 2 ? 3 : 2)}>
-              {[0, 1, 2, 3, 4].map((i) => (
-                <g
-                  key={i}
-                  transform={`translate(${124 + i * 68} 148) scale(.84)`}
-                >
-                  <g className={i % 2 ? "shift-up" : "shift-down"}>
-                    <path
-                      d={mini}
-                      fill="url(#ivory)"
-                      stroke="#5e939a"
-                      strokeWidth="2"
-                    />
-                    {active === 2 && (
-                      <rect
-                        x="-14"
-                        y="-9"
-                        width="28"
-                        height="21"
-                        rx="4"
-                        fill="#80a6af"
-                        stroke="#365965"
-                        strokeWidth="3"
-                      />
-                    )}
+}
+        </g>
+        </g>
+        {row && (
+          <g className={`smile-scene ${active === 2 ? "braces-scene" : "aligner-scene"}`}>
+            <path className="smile-upper-gum" d="M111 145Q260 108 409 145" />
+            <path className="smile-lower-gum" d="M111 275Q260 312 409 275" />
+            {[0, 1, 2, 3, 4, 5].map((i) => {
+              const x = 160 + i * 40;
+              const tilt = [-7, 4, -3, 3, -4, 7][i];
+              const toothStyle = {
+                "--tilt": `${tilt}deg`,
+                animationDelay: `${i * 55}ms`,
+              } as CSSProperties;
+              return (
+                <g key={i}>
+                  <g className="smile-tooth" style={toothStyle} transform={`translate(${x} 169)`}>
+                    <path d="M-15 -20Q0 -25 15 -20L14 9Q13 20 5 21L0 13L-5 21Q-13 20 -14 9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                  </g>
+                  <g className="smile-tooth" style={toothStyle} transform={`translate(${x} 251)`}>
+                    <path d="M-15 20Q0 25 15 20L14 -9Q13 -20 5 -21L0 -13L-5 -21Q-13 -20 -14 -9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
                   </g>
                 </g>
-              ))}
-              {active === 2 ? (
-                <path d="M91 149H429" stroke="#426574" strokeWidth="4" />
-              ) : (
-                <rect
-                  x="88"
-                  y="114"
-                  width="344"
-                  height="62"
-                  rx="25"
-                  fill="#69d5d5"
-                  fillOpacity=".38"
-                  stroke="#0e7c86"
-                  strokeWidth="2"
-                />
-              )}
-            </g>
-          )}
-        </g>
+              );
+            })}
+            {active === 2 ? (
+              <g className="braces-hardware">
+                <path d="M145 169Q260 169 375 169M145 251Q260 251 375 251" fill="none" stroke="#7895a0" strokeWidth="2.5" />
+                {[0, 1, 2, 3, 4, 5].map((i) => {
+                  const x = 160 + i * 40;
+                  return (
+                    <g key={i}>
+                      <rect x={x - 5} y="164" width="10" height="10" rx="2" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
+                      <rect x={x - 5} y="246" width="10" height="10" rx="2" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
+                    </g>
+                  );
+                })}
+              </g>
+            ) : (
+              <g className="aligner-trays">
+                <path d="M132 145Q260 119 388 145L382 194Q260 214 138 194Z" fill="#62c9c5" fillOpacity=".12" stroke="#0e7c86" strokeOpacity=".72" strokeWidth="2" />
+                <path d="M132 275Q260 301 388 275L382 226Q260 206 138 226Z" fill="#62c9c5" fillOpacity=".12" stroke="#0e7c86" strokeOpacity=".72" strokeWidth="2" />
+                <path className="aligner-shine" d="M125 190L190 126H207L142 194ZM300 294L365 226H382L317 298Z" fill="white" opacity=".7" />
+              </g>
+            )}
+          </g>
+        )}
         {pins.map((_, i) => {
           const [x, y, tx, ty] = pins[i];
           const [a, b] =
@@ -283,7 +284,7 @@ function Tooth({
                     ? [124, 149]
                     : [tx, ty];
           return (
-            <g key={i} pointerEvents="none" opacity={active === i ? 1 : 0.55}>
+            <g key={i} pointerEvents="none" opacity={active === i ? 1 : row ? 0.25 : 0.55}>
               <path
                 d={`M${x} ${y} L${(x + a) / 2} ${y} L${a} ${b}`}
                 stroke={active === i ? "#0e7c86" : "#507784"}
