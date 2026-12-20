@@ -65,7 +65,7 @@ function Tooth({
   const row = active === 2 || active === 3;
   return (
     <div
-      className="tooth-map"
+      className={`tooth-map ${row ? "tooth-map-smile" : ""}`}
       role="group"
       aria-label="Select a treatment on the tooth"
       data-group="pins"
@@ -229,48 +229,55 @@ function Tooth({
         {row && <circle cx="260" cy="215" r="188" fill="#def2f0" />}
         {row && (
           <g className={`smile-scene ${active === 2 ? "braces-scene" : "aligner-scene"}`}>
-            <path className="smile-upper-gum" d="M111 145Q260 108 409 145" />
-            <path className="smile-lower-gum" d="M111 275Q260 312 409 275" />
             {[0, 1, 2, 3, 4, 5].map((i) => {
-              const x = 160 + i * 40;
-              const tilt = [-7, 4, -3, 3, -4, 7][i];
+              const x = 142 + i * 47;
+              const tilt = [-6, 3, -3, 4, -4, 6][i];
               const toothStyle = {
                 "--tilt": `${tilt}deg`,
                 animationDelay: `${i * 55}ms`,
               } as CSSProperties;
               return (
                 <g key={i}>
-                  <g transform={`translate(${x} 169)`}>
+                  <g transform={`translate(${x} 174)`}>
                     <g className="smile-tooth" style={toothStyle}>
-                      <path d="M-15 -20Q0 -25 15 -20L14 9Q13 20 5 21L0 13L-5 21Q-13 20 -14 9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                      <path d="M-20 -28Q0 -34 20 -28Q23 -25 22 -17L19 24Q18 31 10 32H-10Q-18 31 -19 24L-22 -17Q-23 -25 -20 -28Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
                     </g>
                   </g>
-                  <g transform={`translate(${x} 251)`}>
+                  <g transform={`translate(${x} 256)`}>
                     <g className="smile-tooth" style={toothStyle}>
-                      <path d="M-15 20Q0 25 15 20L14 -9Q13 -20 5 -21L0 -13L-5 -21Q-13 -20 -14 -9Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
+                      <path d="M-20 28Q0 34 20 28Q23 25 22 17L19 -24Q18 -31 10 -32H-10Q-18 -31 -19 -24L-22 17Q-23 25 -20 28Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
                     </g>
                   </g>
                 </g>
               );
             })}
+            <path className="smile-upper-gum" d="M118 145Q260 112 402 145L400 160Q260 130 120 160Z" />
+            <path className="smile-lower-gum" d="M120 275Q260 308 400 275L400 260Q260 290 120 260Z" />
             {active === 2 ? (
               <g className="braces-hardware">
-                <path d="M145 169Q260 169 375 169M145 251Q260 251 375 251" fill="none" stroke="#7895a0" strokeWidth="2.5" />
+                <path d="M142 174H377M142 256H377" fill="none" stroke="#7895a0" strokeWidth="2.5" />
                 {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 160 + i * 40;
+                  const x = 142 + i * 47;
                   return (
                     <g key={i}>
-                      <rect x={x - 5} y="164" width="10" height="10" rx="2" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
-                      <rect x={x - 5} y="246" width="10" height="10" rx="2" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
+                      <rect x={x - 6} y="168" width="12" height="12" rx="2.5" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
+                      <rect x={x - 6} y="250" width="12" height="12" rx="2.5" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
                     </g>
                   );
                 })}
               </g>
             ) : (
               <g className="aligner-trays">
-                <path d="M132 145Q260 119 388 145L382 194Q260 214 138 194Z" fill="#62c9c5" fillOpacity=".12" stroke="#0e7c86" strokeOpacity=".72" strokeWidth="2" />
-                <path d="M132 275Q260 301 388 275L382 226Q260 206 138 226Z" fill="#62c9c5" fillOpacity=".12" stroke="#0e7c86" strokeOpacity=".72" strokeWidth="2" />
-                <path className="aligner-shine" d="M125 190L190 126H207L142 194ZM300 294L365 226H382L317 298Z" fill="white" opacity=".7" />
+                {[0, 1, 2, 3, 4, 5].map((i) => {
+                  const x = 142 + i * 47;
+                  return (
+                    <g key={i}>
+                      <path transform={`translate(${x} 174)`} d="M-22 -29Q0 -36 22 -29Q25 -25 24 -17L21 25Q19 34 10 35H-10Q-19 34 -21 25L-24 -17Q-25 -25 -22 -29Z" />
+                      <path transform={`translate(${x} 256)`} d="M-22 29Q0 36 22 29Q25 25 24 17L21 -25Q19 -34 10 -35H-10Q-19 -34 -21 -25L-24 17Q-25 25 -22 29Z" />
+                    </g>
+                  );
+                })}
+                <path className="aligner-shine" d="M110 145L165 115H179L124 160ZM300 290L355 260H369L314 305Z" />
               </g>
             )}
           </g>
@@ -288,7 +295,7 @@ function Tooth({
                     ? [124, 149]
                     : [tx, ty];
           return (
-            <g key={i} pointerEvents="none" opacity={active === i ? 1 : row ? 0.25 : 0.55}>
+            <g key={i} pointerEvents="none" opacity={active === i ? 1 : row ? 0 : 0.55}>
               <path
                 d={`M${x} ${y} L${(x + a) / 2} ${y} L${a} ${b}`}
                 stroke={active === i ? "#0e7c86" : "#507784"}
