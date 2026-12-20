@@ -200,15 +200,17 @@ function Dentist() {
               NP
             </div>
           ) : (
-            <img
-              className="rounded-3xl max-h-96 mx-auto"
-              src="/dr-nandlal-pandey-recognition.webp"
-              alt="Dr. Nandlal Pandey receiving recognition"
-              width={600}
-              height={720}
-              loading="lazy"
-              onError={() => setMissing(true)}
-            />
+            <div className="image-reveal dentist-image-reveal">
+              <img
+                className="rounded-3xl max-h-96 mx-auto"
+                src="/dr-nandlal-pandey-recognition.webp"
+                alt="Dr. Nandlal Pandey receiving recognition"
+                width={600}
+                height={720}
+                loading="lazy"
+                onError={() => setMissing(true)}
+              />
+            </div>
           )}
         </Portrait>
         <div>
@@ -407,12 +409,14 @@ export default function App() {
         <section id="facilities" className="wrap blockPad">
           <h2 className="text-center">Facilities</h2>
           <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
-            <img
-              src="/clinic-treatment-room.webp"
-              alt="Treatment room at Dr. Pandey's Dental Hospital"
-              className="w-full aspect-[5/3] object-cover rounded-2xl"
-              loading="lazy"
-            />
+            <div className="image-reveal facility-image-reveal">
+              <img
+                src="/clinic-treatment-room.webp"
+                alt="Treatment room at Dr. Pandey's Dental Hospital"
+                className="w-full aspect-[5/3] object-cover rounded-2xl"
+                loading="lazy"
+              />
+            </div>
             <ul className="grid sm:grid-cols-2 gap-5">
               {facilities.map(([Icon, text]) => (
                 <li className="flex items-center gap-4" key={text}>
