@@ -1,4 +1,6 @@
-import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
+import bracesSceneSvg from "./assets/braces-scene.svg?raw";
+import alignersSceneSvg from "./assets/aligners-scene.svg?raw";
 import { CalendarDays, ChevronRight, Minus, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { useReduced } from "./Motion";
@@ -227,62 +229,31 @@ function Tooth({
         </g>
         </g>
         {row && <circle cx="260" cy="215" r="188" fill="#def2f0" />}
-        {row && (
-          <g className={`smile-scene ${active === 2 ? "braces-scene" : "aligner-scene"}`}>
-            {[0, 1, 2, 3, 4, 5].map((i) => {
-              const x = 142 + i * 47;
-              const tilt = [-6, 3, -3, 4, -4, 6][i];
-              const toothStyle = {
-                "--tilt": `${tilt}deg`,
-                animationDelay: `${i * 55}ms`,
-              } as CSSProperties;
-              return (
-                <g key={i}>
-                  <g transform={`translate(${x} 174)`}>
-                    <g className="smile-tooth" style={toothStyle}>
-                      <path d="M-20 -28Q0 -34 20 -28Q23 -25 22 -17L19 24Q18 31 10 32H-10Q-18 31 -19 24L-22 -17Q-23 -25 -20 -28Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
-                    </g>
-                  </g>
-                  <g transform={`translate(${x} 256)`}>
-                    <g className="smile-tooth" style={toothStyle}>
-                      <path d="M-20 28Q0 34 20 28Q23 25 22 17L19 -24Q18 -31 10 -32H-10Q-18 -31 -19 -24L-22 17Q-23 25 -20 28Z" fill="url(#ivory)" stroke="#91bac2" strokeWidth="2" />
-                    </g>
-                  </g>
-                </g>
-              );
-            })}
-            <path className="smile-upper-gum" d="M112 139Q260 104 408 139L408 165Q260 132 112 165Z" />
-            <path className="smile-lower-gum" d="M112 266Q260 300 408 266L408 312Q260 338 112 312Z" />
-            {active === 2 ? (
-              <g className="braces-hardware">
-                <path d="M142 174H377M142 256H377" fill="none" stroke="#7895a0" strokeWidth="2.5" />
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 142 + i * 47;
-                  return (
-                    <g key={i}>
-                      <rect x={x - 6} y="168" width="12" height="12" rx="2.5" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
-                      <rect x={x - 6} y="250" width="12" height="12" rx="2.5" fill="#d9e4e8" stroke="#587986" strokeWidth="1.5" />
-                    </g>
-                  );
-                })}
-              </g>
-            ) : (
-              <g className="aligner-trays">
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 142 + i * 47;
-                  return (
-                    <g key={i}>
-                      <path transform={`translate(${x} 174)`} d="M-22 -29Q0 -36 22 -29Q25 -25 24 -17L21 25Q19 34 10 35H-10Q-19 34 -21 25L-24 -17Q-25 -25 -22 -29Z" />
-                      <path transform={`translate(${x} 256)`} d="M-22 29Q0 36 22 29Q25 25 24 17L21 -25Q19 -34 10 -35H-10Q-19 -34 -21 -25L-24 17Q-25 25 -22 29Z" />
-                    </g>
-                  );
-                })}
-                <path className="aligner-shine" d="M110 145L165 115H179L124 160ZM300 290L355 260H369L314 305Z" />
-              </g>
-            )}
-          </g>
-        )}
-        {pins.map((_, i) => {
+        {row && (() => {
+          const source = active === 2 ? bracesSceneSvg : alignersSceneSvg;
+          const inner = source
+            .replace(/^.*?<svg\\b[^>]*>/s, "")
+            .replace(/<metadata>[\\s\\S]*?<\\/metadata>/, "")
+            .replace(/<\\/svg>\\s*$/, "");
+          const scene = reduced
+            ? inner.replace(/<animate(?:Transform)?\\b[^>]*\\/>/g, "")
+            : inner;
+          return (
+            <svg
+              key={active}
+              x="110"
+              y="102.5"
+              width="300"
+              height="225"
+              viewBox="0 0 400 300"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label={active === 2 ? "Braces on upper and lower teeth" : "Clear aligner trays over upper and lower teeth"}
+              dangerouslySetInnerHTML={{ __html: scene }}
+            />
+          );
+        })()}
+        {!row && pins.map((_, i) => {
           const [x, y, tx, ty] = pins[i];
           const [a, b] =
             active === 4
@@ -316,7 +287,7 @@ function Tooth({
           );
         })}
       </svg>
-      {pins.map(([x, y], i) => (
+      {!row && pins.map(([x, y], i) => (
         <button
           type="button"
           key={i}
