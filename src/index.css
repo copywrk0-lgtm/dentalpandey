@@ -376,6 +376,11 @@ footer {
 .bottom a {
   flex: 1;
 }
+@media (max-width: 759px) {
+  header .actions {
+    display: none;
+  }
+}
 @media (max-width: 360px) {
   .heroBtns .btn {
     font-size: 12px;
@@ -464,6 +469,8 @@ footer {
     width: 112%;
     max-width: none;
     margin: 0 0 0 -6%;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at center, #000 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 80% at center, #000 70%, transparent 100%);
   }
   .intro {
     z-index: 1;
