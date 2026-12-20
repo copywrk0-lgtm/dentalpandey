@@ -147,7 +147,7 @@ function buttons() {
 }
 
 const targets =
-  ".intro > :not(h1), h1 span, .art, .trust .wrap > div, #treatments h2, .treatment-item, .treatment-view, .split > *, #facilities h2, #facilities li, footer .wrap > *";
+  ".intro > :not(h1), h1 span, .art, .trust .wrap > div, #treatments h2, .treatment-item, .treatment-view, .split > *, #facilities h2, #facilities li, footer .wrap > *, .patient-first-intro > *, .patient-first-grid article, .preventive-inner > *, .preventive-grid article, .faq-intro > *, .faq-list details";
 export function usePageMotion() {
   const reduced = useReduced();
   const played = useRef(new WeakSet<Element>());
