@@ -234,11 +234,11 @@ function Tooth({
         {row && (() => {
           const source = active === 2 ? bracesSceneSvg : alignersSceneSvg;
           const inner = source
-            .replace(/^.*?<svg\\b[^>]*>/s, "")
-            .replace(/<metadata>[\\s\\S]*?<\\/metadata>/, "")
-            .replace(/<\\/svg>\\s*$/, "");
+            .replace(/^.*?<svg\b[^>]*>/s, "")
+            .replace(/<metadata>[\s\S]*?<\/metadata>/, "")
+            .replace(/<\/svg>\s*$/, "");
           const scene = reduced
-            ? inner.replace(/<animate(?:Transform)?\\b[^>]*\\/>/g, "")
+            ? inner.replace(/<animate(?:Transform)?\b[^>]*\/>/g, "")
             : inner;
           return (
             <svg
