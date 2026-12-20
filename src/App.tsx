@@ -3,17 +3,14 @@ import { usePageMotion, Portrait, Progress, ToothLine, Count } from "./Motion";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   Accessibility,
-  CalendarCheck,
   CalendarDays,
   Check,
   CircleParking,
   Clock3,
-  CreditCard,
   MapPin,
   Navigation,
   Phone,
   ShieldCheck,
-  Smartphone,
   Star,
 } from "lucide-react";
 
@@ -58,9 +55,6 @@ const facilities = [
   [Accessibility, "Wheelchair-accessible entrance"],
   [Accessibility, "Wheelchair-accessible seating"],
   [CircleParking, "On-site parking"],
-  [Smartphone, "Google Pay accepted"],
-  [CreditCard, "Debit cards accepted"],
-  [CalendarCheck, "Appointments recommended"],
 ] as const;
 function Brand({ intro = false }: { intro?: boolean }) {
   return (
@@ -378,14 +372,22 @@ export default function App() {
         <Dentist />
         <section id="facilities" className="wrap blockPad">
           <h2 className="text-center">Facilities</h2>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {facilities.map(([Icon, text]) => (
-              <li className="flex items-center gap-4" key={text}>
-                <Icon />
-                {text}
-              </li>
-            ))}
-          </ul>
+          <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
+            <img
+              src="/clinic-treatment-room.jpg"
+              alt="Treatment room at Dr. Pandey's Dental Hospital"
+              className="w-full aspect-[5/3] object-cover rounded-2xl"
+              loading="lazy"
+            />
+            <ul className="grid sm:grid-cols-2 gap-5">
+              {facilities.map(([Icon, text]) => (
+                <li className="flex items-center gap-4" key={text}>
+                  <Icon />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
         <section id="visit" className="mint">
           <div className="wrap split blockPad">
