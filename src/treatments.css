@@ -617,14 +617,6 @@
 
 
 /* Front-view smile refinements for braces and clear aligners only */
-.tooth-map-smile .pin:not([aria-pressed="true"]) {
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-.tooth-map-smile .pin[aria-pressed="true"] {
-  opacity: 1;
-}
 .smile-upper-gum,
 .smile-lower-gum {
   fill: #edb2b8;
@@ -697,9 +689,9 @@
 }
 
 
-/* Supplied front-view treatment SVGs: no hotspot UI in states 03 and 04. */
+/* Keep treatment number selectors visible in the braces and aligners views. */
 .tooth-map-smile .pin {
-  display: none;
+  display: grid;
 }
 
 .tooth-map svg .treatment-scene-svg {
