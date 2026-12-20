@@ -701,3 +701,8 @@
 .tooth-map-smile .pin {
   display: none;
 }
+
+.tooth-map svg .treatment-scene-svg {
+  width: 57.6923%;
+  height: 53.5714%;
+}
