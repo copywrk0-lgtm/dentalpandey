@@ -374,7 +374,7 @@ export default function App() {
           <h2 className="text-center">Facilities</h2>
           <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
             <img
-              src="/clinic-treatment-room.jpg"
+              src="/clinic-treatment-room.webp"
               alt="Treatment room at Dr. Pandey's Dental Hospital"
               className="w-full aspect-[5/3] object-cover rounded-2xl"
               loading="lazy"
