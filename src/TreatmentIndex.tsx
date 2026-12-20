@@ -226,6 +226,7 @@ function Tooth({
           )}
         </g>
         </g>
+        {row && <circle cx="260" cy="215" r="188" fill="#def2f0" />}
         {row && (
           <g className={`smile-scene ${active === 2 ? "braces-scene" : "aligner-scene"}`}>
             <path className="smile-upper-gum" d="M111 145Q260 108 409 145" />
