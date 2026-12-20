@@ -614,3 +614,57 @@
     animation: none;
   }
 }
+
+
+/* Front-view smile refinements for braces and clear aligners only */
+.tooth-map-smile .pin:not([aria-pressed="true"]) {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+.tooth-map-smile .pin[aria-pressed="true"] {
+  opacity: 1;
+}
+.smile-upper-gum,
+.smile-lower-gum {
+  fill: #edb2b8;
+  stroke: #cd828d;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.smile-lower-gum {
+  fill: #cd828d;
+}
+.aligner-trays path:not(.aligner-shine) {
+  fill: #62c9c5;
+  fill-opacity: 0.055;
+  stroke: #0e7c86;
+  stroke-opacity: 0.78;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.aligner-trays .aligner-shine {
+  fill: white;
+  stroke: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .smile-tooth {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: smile-straighten 1.2s cubic-bezier(0.2, 0.72, 0.25, 1) both;
+  }
+  .aligner-trays .aligner-shine {
+    animation: aligner-sheen 900ms ease-in-out 350ms 1 both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smile-tooth {
+    transform: none !important;
+    animation: none !important;
+  }
+  .aligner-trays .aligner-shine {
+    opacity: 0;
+    animation: none !important;
+  }
+}
