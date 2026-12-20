@@ -12,6 +12,7 @@ import {
   MapPin,
   Navigation,
   Phone,
+  ShieldCheck,
   Smartphone,
   Star,
 } from "lucide-react";
