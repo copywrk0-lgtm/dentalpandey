@@ -111,9 +111,9 @@ function WA() {
     </svg>
   );
 }
-function Actions() {
+function Actions({ className = "" }: { className?: string }) {
   return (
-    <div className="actions">
+    <div className={`actions ${className}`}>
       <a className="btn" href={tel}>
         <Phone />
         Call
@@ -133,7 +133,7 @@ function Header() {
           <span>Dr. Pandey's Dental Hospital</span>
           <small>Uttam Nagar, New Delhi</small>
         </a>
-        <Actions />
+        <Actions className="header-actions" />
       </div>
     </header>
   );
