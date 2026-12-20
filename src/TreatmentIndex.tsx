@@ -245,10 +245,11 @@ function Tooth({
           return (
             <svg
               key={`${active}-${revision}`}
-              x="110"
-              y="102.5"
-              width="300"
-              height="225"
+              className="treatment-scene-svg"
+              x="21.1538%"
+              y="24.4048%"
+              width="57.6923%"
+              height="53.5714%"
               viewBox="0 0 400 300"
               preserveAspectRatio="xMidYMid meet"
               role="img"
