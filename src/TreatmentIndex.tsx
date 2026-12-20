@@ -124,19 +124,26 @@ function Tooth({
           stroke="#c88490"
           d="M91 254Q91 210 140 212Q154 212 173 190L179 255Q153 238 91 254M429 254Q429 210 380 212Q366 212 347 190L341 255Q367 238 429 254"
         />
+        {active === 4 && (
+          <g className="extraction-socket">
+            <path d="M177 240Q194 224 218 232Q260 244 302 232Q326 224 343 240L328 319Q260 365 192 319Z" fill="#9f6670" stroke="#80515c" strokeWidth="3" />
+            <path d="M207 258Q260 278 313 258L301 309Q260 335 219 309Z" fill="#543e49" opacity=".72" />
+          </g>
+        )}
         <g key={active} className={"anatomy mode-" + active}>
           <g className="molar">
             <path
               d={root}
-              fill={active === 1 ? "#86d9cf" : "url(#dentine)"}
-              stroke={active === 1 ? "#0e7c86" : "#c39e76"}
+              className="tooth-root"
+              fill={active === 1 ? "#86d9cf" : active === 6 ? "#b8eee8" : "url(#dentine)"}
+              stroke={active === 1 ? "#0e7c86" : active === 6 ? "#5db8b2" : "#c39e76"}
               strokeWidth="2"
               onClick={() => select(1)}
             />
             <path
               d={enamel}
-              fill={active === 5 ? "#99e0d8" : "url(#ivory)"}
-              stroke={[5, 7].includes(active) ? "#0e7c86" : "#91bac2"}
+              fill={active === 5 ? "#99e0d8" : active === 6 ? "#e8fffc" : "url(#ivory)"}
+              stroke={[5, 7, 6].includes(active) ? "#0e7c86" : "#91bac2"}
               strokeWidth="2"
               onClick={() => select(7)}
             />
@@ -199,6 +206,9 @@ function Tooth({
                   fill="white"
                   d="M60 210L132 50H173L101 210ZM111 210L183 50H196L124 210Z"
                 />
+                <path className="whitening-sparkle sparkle-one" d="M178 105V91M171 98H185M173 93L183 103M183 93L173 103" />
+                <path className="whitening-sparkle sparkle-two" d="M260 83V67M252 75H268M254 69L266 81M266 69L254 81" />
+                <path className="whitening-sparkle sparkle-three" d="M342 105V91M335 98H349M337 93L347 103M347 93L337 103" />
               </g>
             )}
             {active === 8 && (
@@ -208,6 +218,11 @@ function Tooth({
               </g>
             )}
           </g>
+          {active === 4 && (
+            <g className="extraction-arrow" fill="none" stroke="#0e7c86" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M260 78V28M246 42L260 27L274 42" />
+            </g>
+          )}
           {row && (
             <g onClick={() => select(active === 2 ? 3 : 2)}>
               {[0, 1, 2, 3, 4].map((i) => (
@@ -337,6 +352,7 @@ export default function TreatmentIndex({ treatments, onBook }: Props) {
       id="treatments"
       className="wrap blockPad"
       aria-labelledby="index-heading"
+      style={{ scrollMarginTop: "104px" }}
     >
       <h2 className="text-center" id="index-heading">
         Treatment index
