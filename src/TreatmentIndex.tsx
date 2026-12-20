@@ -60,11 +60,13 @@ function Tooth({
   select,
   treatments,
   reduced,
+  revision,
 }: {
   active: number;
   select: (n: number) => void;
   treatments: string[][];
   reduced: boolean;
+  revision: number;
 }) {
   const row = active === 2 || active === 3;
   return (
@@ -242,7 +244,7 @@ function Tooth({
             : inner;
           return (
             <svg
-              key={active}
+              key={`${active}-${revision}`}
               x="110"
               y="102.5"
               width="300"
@@ -311,8 +313,10 @@ function Tooth({
 export default function TreatmentIndex({ treatments, onBook }: Props) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
+  const [sceneRevision, setSceneRevision] = useState(0);
   const reduced = useReduced();
   function select(i: number) {
+    setSceneRevision((revision) => revision + 1);
     setActive(i);
     setOpen(true);
   }
@@ -397,7 +401,7 @@ export default function TreatmentIndex({ treatments, onBook }: Props) {
           })}
         </div>
         <div className="treatment-view">
-          <Tooth active={active} select={select} treatments={treatments} reduced={reduced} />
+          <Tooth active={active} select={select} treatments={treatments} reduced={reduced} revision={sceneRevision} />
           <div className="treatment-detail" id="treatment-detail">
             <div aria-live="polite" aria-atomic="true">
               <h3>{treatments[active][0]}</h3>
