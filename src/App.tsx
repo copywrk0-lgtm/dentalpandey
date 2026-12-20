@@ -368,6 +368,40 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <section className="patient-first" aria-labelledby="patient-first-title">
+          <div className="wrap patient-first-inner">
+            <div className="patient-first-intro">
+              <span className="patient-first-eyebrow">Patient-first dentistry</span>
+              <h2 id="patient-first-title">Dental care built around you.</h2>
+              <p>
+                Good dental care starts with listening, a careful assessment and
+                a clear explanation of available options.
+              </p>
+            </div>
+            <div className="patient-first-grid">
+              <article>
+                <span className="patient-first-number">01</span>
+                <h3>Clear explanations</h3>
+                <p>Understand the condition, proposed treatment and alternatives before making a decision.</p>
+              </article>
+              <article>
+                <span className="patient-first-number">02</span>
+                <h3>Individual care</h3>
+                <p>Treatment recommendations should reflect your oral health, needs and clinical assessment.</p>
+              </article>
+              <article>
+                <span className="patient-first-number">03</span>
+                <h3>Prevention matters</h3>
+                <p>Practical advice can help you care for your teeth and gums between visits.</p>
+              </article>
+              <article>
+                <span className="patient-first-number">04</span>
+                <h3>A hygienic environment</h3>
+                <p>Ask the clinical team about instrument sterilisation and the precautions followed during your visit.</p>
+              </article>
+            </div>
+          </div>
+        </section>
         <TreatmentIndex treatments={treatments} onBook={setChoice} />
         <Dentist />
         <section id="facilities" className="wrap blockPad">
