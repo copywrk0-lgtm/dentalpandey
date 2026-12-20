@@ -141,32 +141,14 @@ function Header() {
 function Rating() {
   return (
     <div className="rating flex items-center">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <path
-          fill="#4285F4"
-          d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.94a5.1 5.1 0 0 1-2.2 3.34v2.77h3.56c2.09-1.92 3.3-4.75 3.3-8.12"
-        />
-        <path
-          fill="#34A853"
-          d="M12 23c2.97 0 5.46-.98 7.3-2.63l-3.56-2.77C12 20 7.2 18 5.8 14.1H2.1V17A11 11 0 0 0 12 23"
-        />
-        <path
-          fill="#FBBC05"
-          d="M5.8 14.1a7 7 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10Z"
-        />
-        <path
-          fill="#EA4335"
-          d="M5.8 9.9C7.4 5 13 4 16.2 7.2l3.2-3.1A11 11 0 0 0 2.1 7Z"
-        />
-      </svg>
-      <strong>
-        <Count end={5} decimal />
-      </strong>
-      <span className="flex gap-0.5">
+      <span className="flex gap-0.5" aria-label="5 out of 5 stars">
         {Array.from({ length: 5 }, (_, i) => (
           <Star key={i} size={17} fill="#FFB529" stroke="#FFB529" />
         ))}
       </span>
+      <strong>
+        <Count end={5} decimal />
+      </strong>
       <span className="reviews">
         <Count end={160} /> Google reviews
       </span>
