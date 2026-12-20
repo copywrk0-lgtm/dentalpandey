@@ -251,8 +251,8 @@ function Tooth({
                 </g>
               );
             })}
-            <path className="smile-upper-gum" d="M118 145Q260 112 402 145L400 160Q260 130 120 160Z" />
-            <path className="smile-lower-gum" d="M120 275Q260 308 400 275L400 260Q260 290 120 260Z" />
+            <path className="smile-upper-gum" d="M112 139Q260 104 408 139L408 165Q260 132 112 165Z" />
+            <path className="smile-lower-gum" d="M112 266Q260 300 408 266L408 312Q260 338 112 312Z" />
             {active === 2 ? (
               <g className="braces-hardware">
                 <path d="M142 174H377M142 256H377" fill="none" stroke="#7895a0" strokeWidth="2.5" />
@@ -292,8 +292,10 @@ function Tooth({
                 : active === 8 && i === 8
                   ? [265, 176]
                   : active === 2 && i === 2
-                    ? [124, 149]
-                    : [tx, ty];
+                    ? [283, 174]
+                    : active === 3 && i === 3
+                      ? [401, 148]
+                      : [tx, ty];
           return (
             <g key={i} pointerEvents="none" opacity={active === i ? 1 : row ? 0 : 0.55}>
               <path
