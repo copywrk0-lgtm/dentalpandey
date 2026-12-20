@@ -1167,3 +1167,47 @@ header .header-actions .btn:not(.coral) {
   .preventive-grid article { padding: 24px 20px; }
   .faq-list summary { font-size: 15px; padding: 21px 30px 21px 0; }
 }
+
+
+/* Calm interaction polish for the editorial content sections */
+.patient-first-grid article,
+.preventive-grid article {
+  transition: transform 360ms cubic-bezier(.2,.75,.25,1),
+              border-color 360ms ease,
+              background-color 360ms ease,
+              box-shadow 360ms ease;
+}
+.patient-first-grid article:hover {
+  transform: translateY(-5px);
+  background: #f8fbfb;
+}
+.preventive-grid article:hover {
+  transform: translateY(-5px);
+  border-color: rgba(242, 169, 143, .72);
+  background: rgba(255,255,255,.035);
+  box-shadow: 0 16px 34px rgba(0,0,0,.12);
+}
+.faq-list summary {
+  transition: color 220ms ease, padding-left 220ms ease;
+}
+.faq-list summary:hover {
+  color: #0e7c86;
+  padding-left: 5px;
+}
+.faq-list details p {
+  animation: faq-answer-in 300ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes faq-answer-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .patient-first-grid article,
+  .preventive-grid article,
+  .faq-list summary,
+  .faq-list details p {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
