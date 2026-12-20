@@ -3,8 +3,6 @@ import { usePageMotion, Portrait, Progress, ToothLine, Count } from "./Motion";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   Accessibility,
-  Award,
-  BadgeCheck,
   CalendarCheck,
   CalendarDays,
   Check,
@@ -12,13 +10,10 @@ import {
   Clock3,
   CreditCard,
   MapPin,
-  Menu,
   Navigation,
   Phone,
-  ShieldCheck,
   Smartphone,
   Star,
-  X,
 } from "lucide-react";
 
 const clinic = "Dr. Pandey's Dental Hospital";
@@ -66,12 +61,6 @@ const facilities = [
   [CreditCard, "Debit cards accepted"],
   [CalendarCheck, "Appointments recommended"],
 ] as const;
-const links = [
-  ["Treatments", "treatments"],
-  ["Our dentist", "dentist"],
-  ["Facilities", "facilities"],
-  ["Visit us", "visit"],
-];
 function Brand({ intro = false }: { intro?: boolean }) {
   return (
     <a href="#top" className="brand" aria-label={clinic}>
@@ -137,39 +126,14 @@ function Actions() {
   );
 }
 function Header() {
-  const [compact, setCompact] = useState(false),
-    [open, setOpen] = useState(false);
-  useEffect(() => {
-    const update = () => setCompact(window.scrollY > 48);
-    update();
-    window.addEventListener("scroll", update);
-    return () => window.removeEventListener("scroll", update);
-  }, []);
   return (
-    <header className={compact ? "compact" : ""}>
-      <div
-        className="wrap flex items-center justify-between"
-        onClick={(e) => {
-          if ((e.target as Element).closest("a")) setOpen(false);
-        }}
-      >
-        <Brand intro />
-        <nav className={open ? "shown" : ""}>
-          {links.map(([label, id]) => (
-            <a href={"#" + id} key={id}>
-              {label}
-            </a>
-          ))}
-        </nav>
+    <header>
+      <div className="wrap header-inner">
+        <a href="#top" className="header-brand" aria-label={clinic}>
+          <span>Dr. Pandey's Dental Hospital</span>
+          <small>Uttam Nagar, New Delhi</small>
+        </a>
         <Actions />
-        <button
-          className="menu"
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
       </div>
     </header>
   );
@@ -211,61 +175,38 @@ function Rating() {
 }
 function Hero() {
   return (
-    <section aria-label="Hospital overview">
+    <section className="hero-section" aria-label="Hospital overview">
       <div className="wrap hero">
         <div className="intro">
-          <div className="eyebrow">
-            <MapPin size={17} />
-            Uttam Nagar, New Delhi
+          <div className="eyebrow hero-location">
+            <MapPin size={15} />
+            UTTAM NAGAR, NEW DELHI
           </div>
           <h1>
-            <span>Dr.</span> <span>Pandey's</span>
-            <br />
-            <em>
-              <span>Dental</span> <span>Hospital</span>
-            </em>
+            <span>Dental care on 40 Feet Road,</span>
+            <span>every day of the week</span>
           </h1>
           <p>
-            Dental care for adults and children in Uttam Nagar. Open every day
-            from 9:30 AM to 10:30 PM.
+            Dr. Pandey's Dental Hospital in Deep Vihar, Uttam Nagar. Nine
+            treatments under one roof, from root canals to clear aligners, with
+            Dr. Nandlal Pandey.
           </p>
           <div className="heroBtns">
             <a href={tel} className="btn coral">
               <Phone />
               Call now
             </a>
-            <a href="#book" className="btn">
+            <a href="#book" className="btn hero-book">
               <CalendarDays />
               Book appointment
             </a>
           </div>
           <Rating />
-        </div>
-        <img
-          className="art"
-          width={2225}
-          height={1824}
-          src="/tooth.jpg"
-          alt="Illustration of a white tooth surrounded by mint leaves"
-        />
-      </div>
-      <div className="trust">
-        <div className="wrap grid grid-cols-3">
-          {(
-            [
-              [ShieldCheck, "NABH", "Accredited"],
-              [Award, "CGHS", "Empanelled"],
-              [BadgeCheck, "DGEHS", "Empanelled"],
-            ] as const
-          ).map(([Icon, name, label]) => (
-            <div key={name}>
-              <Icon />
-              <span>
-                <strong>{name}</strong>
-                {label}
-              </span>
-            </div>
-          ))}
+          <div className="hero-credentials">
+            <span><ShieldCheck size={16} />NABH accredited</span>
+            <span><ShieldCheck size={16} />CGHS empanelled</span>
+            <span><ShieldCheck size={16} />DGEHS empanelled</span>
+          </div>
         </div>
       </div>
     </section>
