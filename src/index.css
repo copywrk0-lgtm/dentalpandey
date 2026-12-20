@@ -1300,3 +1300,375 @@ header .header-actions .btn:not(.coral) {
   .treatment-marquee-track { animation: none; }
   .treatment-marquee-group[aria-hidden="true"] { display: none; }
 }
+
+
+/* Mobile-first layout system: compact screens are the default. */
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+}
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap,
+.patient-first-inner,
+.preventive-inner,
+.faq-inner {
+  width: min(92%, 1180px);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+header .header-inner {
+  width: 92%;
+  min-height: 64px;
+  height: auto;
+  padding-block: 10px;
+  gap: 10px;
+}
+.header-brand {
+  min-width: 0;
+  max-width: 70%;
+  white-space: normal;
+  font-size: clamp(15px, 4.3vw, 19px);
+  line-height: 1.12;
+}
+.header-brand small {
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+.hero {
+  width: 92%;
+  padding: 42px 0 48px;
+}
+.hero h1 {
+  max-width: 12ch;
+  margin: 20px auto 15px;
+  font-size: clamp(38px, 10vw, 52px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.hero h1 span {
+  display: inline;
+}
+.hero .intro p {
+  max-width: 38rem;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.hero .heroBtns {
+  width: 100%;
+  max-width: 380px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 22px auto 18px;
+}
+.hero .heroBtns .btn {
+  width: 100%;
+  min-height: 50px;
+}
+.hero-credentials {
+  gap: 7px;
+  margin-top: 18px;
+}
+.hero-credentials > span {
+  min-height: 34px;
+  padding-inline: 10px;
+  font-size: 11px;
+}
+.rating {
+  flex-wrap: wrap;
+}
+.blockPad {
+  padding-block: 48px;
+}
+h2 {
+  font-size: clamp(32px, 8.4vw, 42px);
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.patient-first {
+  padding: 50px 0 54px;
+}
+.patient-first-intro h2,
+.preventive-inner > h2,
+.faq-intro h2 {
+  font-size: clamp(35px, 9vw, 46px);
+  line-height: 1.06;
+}
+.patient-first-intro {
+  margin-bottom: 24px;
+}
+.patient-first-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.patient-first-grid article {
+  min-height: 0;
+  padding: 20px 14px;
+}
+.patient-first-grid article + article {
+  border-left: 0;
+  border-top: 1px solid #d9dddf;
+}
+.patient-first-number {
+  margin-bottom: 14px;
+}
+.preventive-care,
+.faq-section {
+  padding: 50px 0 56px;
+}
+.preventive-lede {
+  margin-bottom: 26px;
+}
+.preventive-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.preventive-grid article {
+  min-height: 0;
+  padding: 22px 18px;
+}
+.preventive-grid article > span {
+  margin-bottom: 18px;
+}
+.preventive-grid h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.faq-inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.faq-call {
+  margin-top: 18px;
+}
+.faq-list summary {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 16px 34px 16px 0;
+  font-size: 15px;
+}
+.faq-list summary::after {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.faq-list summary:hover {
+  padding-left: 0;
+}
+#facilities .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+#facilities ul {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+#visit .wrap {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+#visit iframe {
+  height: 260px;
+}
+#book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 50px;
+  padding-bottom: 44px;
+}
+#book form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+  border-radius: 16px;
+}
+#book form > * {
+  min-width: 0;
+}
+#book form button {
+  width: 100%;
+  min-height: 50px;
+}
+input, select {
+  min-height: 50px;
+  font-size: 16px;
+}
+.image-reveal {
+  border-radius: 14px;
+}
+.dentist-image-reveal {
+  max-width: 100%;
+}
+footer {
+  padding: 30px 0 112px;
+}
+.bottom {
+  padding: 8px 4% calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -5px 22px rgba(18,38,58,.08);
+}
+.bottom .actions {
+  display: flex;
+  gap: 10px;
+}
+.bottom .btn {
+  min-height: 48px;
+  border-radius: 12px;
+}
+.bottom .btn svg {
+  display: block;
+}
+.treatment-marquee {
+  padding-block: 9px;
+}
+.treatment-marquee-group span {
+  font-size: 12px;
+  letter-spacing: .09em;
+}
+.treatment-marquee-group {
+  gap: 20px;
+  padding-right: 20px;
+}
+a, button, summary {
+  touch-action: manipulation;
+}
+@media (min-width: 600px) {
+  .hero {
+    padding-block: 54px 60px;
+  }
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(46px, 7vw, 62px);
+  }
+  .hero .heroBtns {
+    flex-direction: row;
+    max-width: none;
+    justify-content: center;
+  }
+  .hero .heroBtns .btn {
+    width: auto;
+  }
+  .patient-first-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patient-first-grid article:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid #d9dddf;
+  }
+  .patient-first-grid article:nth-child(4) {
+    border-top: 1px solid #d9dddf;
+  }
+  .preventive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #facilities ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #book form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 22px;
+  }
+  #book form button,
+  #book form [role="status"] {
+    grid-column: 1 / -1;
+  }
+  #visit iframe {
+    height: 320px;
+  }
+}
+@media (min-width: 760px) {
+  header .header-inner {
+    min-height: 76px;
+    padding-block: 0;
+  }
+  header .header-actions {
+    display: flex;
+  }
+  .bottom {
+    display: none;
+  }
+  .hero {
+    padding-block: 66px 70px;
+  }
+  .hero h1 {
+    max-width: 16ch;
+    font-size: clamp(56px, 6.4vw, 76px);
+  }
+  .patient-first-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .patient-first-grid article {
+    padding: 24px 18px;
+  }
+  .patient-first-grid article + article {
+    border-top: 0;
+    border-left: 1px solid #d9dddf;
+  }
+  .patient-first-number {
+    margin-bottom: 30px;
+  }
+  .preventive-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .faq-inner {
+    grid-template-columns: .82fr 1.18fr;
+    gap: 42px;
+  }
+  #visit .wrap {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  #book {
+    grid-template-columns: .85fr 1.15fr;
+    align-items: start;
+  }
+  #book form {
+    padding: 24px;
+  }
+  footer {
+    padding-bottom: 42px;
+  }
+}
+@media (min-width: 1024px) {
+  .wrap,
+  .patient-first-inner,
+  .preventive-inner,
+  .faq-inner {
+    width: min(89%, 1180px);
+  }
+  .hero {
+    padding-block: 76px 82px;
+  }
+  .patient-first {
+    padding-block: 78px 86px;
+  }
+  .preventive-care,
+  .faq-section {
+    padding-block: 76px 88px;
+  }
+  .patient-first-grid article {
+    min-height: 225px;
+    padding: 30px 24px 28px;
+  }
+  .patient-first-number {
+    margin-bottom: 48px;
+  }
+  .faq-inner {
+    gap: clamp(44px, 8vw, 130px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list summary::after {
+    transform: translateY(-50%);
+  }
+}
