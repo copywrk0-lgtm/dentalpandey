@@ -370,6 +370,16 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <div className="treatment-marquee" aria-label="Treatments and services">
+          <div className="treatment-marquee-track">
+            <div className="treatment-marquee-group">
+              <span>Dental implants</span><i>✦</i><span>Root canal treatment</span><i>✦</i><span>Braces</span><i>✦</i><span>Clear aligners</span><i>✦</i><span>Smile design</span><i>✦</i><span>Paediatric dentistry</span><i>✦</i>
+            </div>
+            <div className="treatment-marquee-group" aria-hidden="true">
+              <span>Dental implants</span><i>✦</i><span>Root canal treatment</span><i>✦</i><span>Braces</span><i>✦</i><span>Clear aligners</span><i>✦</i><span>Smile design</span><i>✦</i><span>Paediatric dentistry</span><i>✦</i>
+            </div>
+          </div>
+        </div>
         <section className="patient-first" aria-labelledby="patient-first-title">
           <div className="wrap patient-first-inner">
             <div className="patient-first-intro">
